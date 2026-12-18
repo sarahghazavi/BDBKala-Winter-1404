@@ -16,3 +16,8 @@
 # temp
 tmp/
 
+
+# Generated SQL and Python cache
+/generated/
+__pycache__/
+*.py[cod]

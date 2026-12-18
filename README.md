@@ -17,6 +17,47 @@ The project covers the full database lifecycle, including conceptual modeling, r
 
 ---
 
+## Quick start
+
+Requirements: PostgreSQL **16+** with `psql` and `createdb` available on PATH.
+Use a new empty database owned by your development user. The demo path needs
+no Python packages, CSV download or database dump.
+
+```bash
+git clone https://github.com/sarahghazavi/BDBKala-Winter-1404.git
+cd BDBKala-Winter-1404
+createdb bdbkala_demo
+export DATABASE_URL=postgresql:///bdbkala_demo
+psql "$DATABASE_URL" -X -f scripts/setup_demo.sql
+psql "$DATABASE_URL" -X -f tests/smoke.sql
+```
+
+Set `DATABASE_URL` to your own local PostgreSQL connection if host, port or
+role differ. The setup refuses an existing non-empty public schema. It loads
+the original Phase 1 schema, Phase 2 constraints/triggers and analytical
+functions, a small synthetic seed, and all five view definitions. A failed
+setup may leave partial objects; retry in a new empty demo database.
+
+The seed covers all 14 tables with two branches, two customers, three products
+and two orders. All names, emails and transactions are fictional. The 12 SQL
+regression checks cover relational integrity, state transitions, credit and
+shipping rules, analytical results, view results and preservation of orders
+when a branch is deleted. Tests roll back their changes.
+
+GitHub Actions repeats setup and regression checks against PostgreSQL 16 and
+18. It also executes the controlled index benchmark:
+
+```bash
+psql "$DATABASE_URL" -X -f scripts/benchmark.sql
+```
+
+See the [benchmark method and measured before/after table](docs/benchmark.md)
+and the [corrected full-dataset generation commands](Phase2/README.md).
+The original CSVs, reports, generated SQL and dump remain available as the
+historical coursework dataset, separate from this small demo.
+
+---
+
 ## 🏗 Phase 1 - Data Modeling & Schema Design
 
 ### ✔ Conceptual Design
