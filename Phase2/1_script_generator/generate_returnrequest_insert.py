@@ -186,7 +186,7 @@ def main():
     ap = argparse.ArgumentParser(description="Generate a single multi-row INSERT for returnrequest table.")
     ap.add_argument("--full", required=True, help="Path to BDBKala_full.csv")
     ap.add_argument("--out", default="sql/13_insert_returnrequest.sql", help="Output .sql file path")
-    ap.add_argument("--return_rate", type=float, default=0.05, help="Fraction of order-items to return (e.g., 0.05 = 5%)")
+    ap.add_argument("--return_rate", type=float, default=0.05, help="Fraction of order-items to return (e.g., 0.05 = 5%%)")
     args = ap.parse_args()
 
     full_path = Path(args.full).expanduser().resolve()

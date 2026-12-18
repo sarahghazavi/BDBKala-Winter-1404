@@ -45,7 +45,13 @@ shipping rules, analytical results, view results and preservation of orders
 when a branch is deleted. Tests roll back their changes.
 
 GitHub Actions repeats setup and regression checks against PostgreSQL 16 and
-18. It also executes the controlled index benchmark:
+18. It also checks all 14 documented generator CLI entry points and options:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The controlled index benchmark runs with:
 
 ```bash
 psql "$DATABASE_URL" -X -f scripts/benchmark.sql

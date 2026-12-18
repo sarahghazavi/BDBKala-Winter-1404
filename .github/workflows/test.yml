@@ -23,6 +23,10 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/bdbkala_demo
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m unittest discover -s tests -v
       - run: psql "$DATABASE_URL" -X -f scripts/setup_demo.sql
       - run: psql "$DATABASE_URL" -X -f tests/smoke.sql
       - run: psql "$DATABASE_URL" -X -f scripts/benchmark.sql
